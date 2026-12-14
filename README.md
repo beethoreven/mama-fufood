@@ -449,7 +449,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 | 月曆點一天 → 新增紀錄 → 儲存 | 月曆那一格出現「emoji + 食材名稱」 |
 | 右上角 Google 登入 | 系統的帳號選擇畫面，登入後換成頭像 |
 | 從「最近使用的 App」把 App 滑掉，再打開 | 直接是登入狀態（還是頭像），**不會**跳出選帳號畫面 |
-| App 設定 → 檢查更新 | 「公用資料已是最新」，並顯示今天還剩幾次 |
+| App 設定 → 檢查更新 | 「App 已是最新版，公用資料已是最新」，並顯示今天還剩幾次 |
 | App 設定 → 打開「紀錄與雲端同步」 | 跳出 Google 的雲端硬碟授權；之後「最後同步」有時間 |
 | 打開「照片存到雲端」，新增一筆有照片的紀錄 | 雲端硬碟出現「媽媽記副食品/照片」資料夾與照片 |
 | 匯入/匯出 → 匯出 | 「匯出完成」，雲端硬碟「媽媽記副食品」資料夾有 `.mff` 檔 |
@@ -914,7 +914,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 | Tap a day on the calendar → add a record → save | That day's cell shows "emoji + food name" |
 | Google sign-in at the top right | The system account picker; after sign-in it shows your profile picture |
 | Swipe the app away from "recent apps", then reopen | Still signed in (still the profile picture); the account picker does **not** appear |
-| App settings → Check for updates | "Public data is up to date", with how many checks remain today |
+| App settings → Check for updates | "The app is up to date, public data is up to date" (in Chinese), with how many checks remain today |
 | App settings → turn on "Records and cloud sync" | Google's Drive authorization appears; afterwards "Last synced" shows a time |
 | Turn on "Save photos to cloud", add a record with a photo | Drive gets a "媽媽記副食品/照片" folder with the photo |
 | Import/Export → Export | "Export complete"; Drive's "媽媽記副食品" folder has a `.mff` file |
