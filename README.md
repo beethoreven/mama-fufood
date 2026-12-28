@@ -2,7 +2,7 @@
 
 ## 中文
 
-「媽媽記副食品」是給新手爸媽記錄寶寶副食品的 App。這個 repo 是專案總覽，用 git submodule 把三個子系統掛在一起，一次 `clone` 就能拿到全部程式碼。這個 repo 本身**不會被部署**，各子系統各自部署或打包（見下表）。各子系統的技術細節與設計理由，請看各自的 README。
+「媽媽記副食品」是給新手爸媽記錄寶寶副食品的 App。這個 repo 是專案總覽，用 git submodule 把三個子系統與端對端測試掛在一起，一次 `clone` 就能拿到全部程式碼。這個 repo 本身**不會被部署**，各子系統各自部署或打包（見下表）。各子系統的技術細節與設計理由，請看各自的 README。
 
 紀錄只存在手機與使用者自己的 Google 雲端硬碟；後端只管公用資料（食材清單與單位）、每日檢查與意見回饋，不碰任何寶寶的資料。本 App 僅供記錄與參考，非基於醫學知識做的判斷。
 
@@ -13,6 +13,7 @@
 | Android App | [`mama-fufood-app`](https://github.com/beethoreven/mama-fufood-app) | 打包成 APK，放在 GitHub Release，或用 `adb` 安裝到手機（還沒有上架 Google Play） |
 | 後端 API | [`router-backend`](https://github.com/beethoreven/router-backend) 的 `apps/mama_fufood/`（好幾個專案共用的後端） | Render（`https://router-backend-3hl2.onrender.com/mama-fufood`） |
 | 網站與管理後台 | [`mama-fufood-web`](https://github.com/mama-fufood/mama-fufood-web) | GitHub Pages（`https://mama-fufood.github.io/mama-fufood-web/`） |
+| 端對端測試 | [`mama-fufood-playwright`](https://github.com/beethoreven/mama-fufood-playwright) | 不部署；網站、管理後台、示範版與後端 API 的測試，只在本機執行 |
 
 資料庫是 Neon Postgres 18，開在 **ap-southeast-1（Singapore）**，和 Render 同區。這是前提而不是微調：兩端跨區時單次查詢要一秒以上，同區只要幾十毫秒。Neon 的區域建好之後不能改。
 
@@ -467,7 +468,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 
 ## English
 
-*媽媽記副食品* ("Mama's Baby Food Log") is an app for new parents to log a baby's complementary food. This repo is the project overview: it wires the three subsystems together with git submodules so a single `clone` gets the whole codebase. This repo itself **is never deployed**; each subsystem is deployed or built on its own (see the table below). For technical details and design rationale, see each subsystem's README.
+*媽媽記副食品* ("Mama's Baby Food Log") is an app for new parents to log a baby's complementary food. This repo is the project overview: it wires the three subsystems and the end-to-end tests together with git submodules so a single `clone` gets the whole codebase. This repo itself **is never deployed**; each subsystem is deployed or built on its own (see the table below). For technical details and design rationale, see each subsystem's README.
 
 Records live only on the phone and in the user's own Google Drive; the backend only handles public data (the food list and units), the daily check and feedback, and never touches any baby's data. This app is for record-keeping and reference only, not a judgement based on medical knowledge.
 
@@ -478,6 +479,7 @@ Records live only on the phone and in the user's own Google Drive; the backend o
 | Android app | [`mama-fufood-app`](https://github.com/beethoreven/mama-fufood-app) | Built as an APK, published on GitHub Releases or installed with `adb` (not yet on Google Play) |
 | Backend API | `apps/mama_fufood/` in [`router-backend`](https://github.com/beethoreven/router-backend) (a backend shared by several projects) | Render (`https://router-backend-3hl2.onrender.com/mama-fufood`) |
 | Website and admin console | [`mama-fufood-web`](https://github.com/mama-fufood/mama-fufood-web) | GitHub Pages (`https://mama-fufood.github.io/mama-fufood-web/`) |
+| End-to-end tests | [`mama-fufood-playwright`](https://github.com/beethoreven/mama-fufood-playwright) | Not deployed; tests for the website, admin console, demo and API, run locally |
 
 The database is Neon Postgres 18 in **ap-southeast-1 (Singapore)**, the same region as Render. This is a precondition, not a tweak: with the two in different regions a single query takes over a second; in the same region it takes tens of milliseconds. A Neon project's region cannot be changed after creation.
 

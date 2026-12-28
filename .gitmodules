@@ -7,3 +7,6 @@
 [submodule "router-backend"]
 	path = router-backend
 	url = https://github.com/beethoreven/router-backend.git
+[submodule "mama-fufood-playwright"]
+	path = mama-fufood-playwright
+	url = https://github.com/beethoreven/mama-fufood-playwright.git
