@@ -51,7 +51,7 @@ git commit -m "Update mama-fufood-app submodule pointer"
 
 1. Google Cloud「網頁應用程式」用戶端 ID → router-backend 的 `MAMA_FUFOOD__GOOGLE_CLIENT_ID`、網站 `js/config.js` 的 `googleClientId`、App `env/prod.json` 的 `MFF_WEB_CLIENT_ID`（三個地方是同一個值）。
 2. 網站的網址 → router-backend 的 `MAMA_FUFOOD__ALLOWED_ORIGINS`、Google 用戶端的「已授權的 JavaScript 來源」、Google 同意畫面的「已授權網域」與連結。
-3. 後端的網址 → 網站 `js/config.js` 的 `apiBase`（以及 `index.html`、`admin.html` 內容安全政策的 `connect-src`）、App `env/prod.json` 的 `MFF_API_BASE`。
+3. 後端的網址 → 網站 `js/config.js` 的 `apiBase`（以及 `index.html`、`admin.html`、`cloud.html` 內容安全政策的 `connect-src`）、App `env/prod.json` 的 `MFF_API_BASE`。
 4. App 簽署金鑰的 SHA-1 → Google Cloud 的 Android 用戶端。
 
 照 Part 0、A～J 的順序做。後端是共用的 router-backend：Render 服務本身與它的保活照 router-backend 的 README 建立，這裡只寫 mama-fufood 要加的設定（Part D）。外部服務的帳號由你自己登入、自己設定；畫面上的選單名稱可能和這裡寫的略有不同（Google、Render、Neon 偶爾會改版），意思對得上就可以。每個 Part 最後都有「確認」，沒通過就先不要往下做。
@@ -318,7 +318,7 @@ apiBase: "https://router-backend-3hl2.onrender.com/mama-fufood",   // 後端網�
 googleClientId: "B7 的 Web Client ID",
 ```
 
-只填「用戶端 ID」；B7 畫面上另外顯示的「用戶端密鑰」（`GOCSPX-` 開頭）這個專案用不到，不要填進任何檔案。後端如果不是上面這個主機，`index.html` 與 `admin.html` 開頭內容安全政策（`Content-Security-Policy`）的 `connect-src` 也要改成一樣的主機，不然瀏覽器會擋下網站對後端的請求。
+只填「用戶端 ID」；B7 畫面上另外顯示的「用戶端密鑰」（`GOCSPX-` 開頭）這個專案用不到，不要填進任何檔案。後端如果不是上面這個主機，`index.html`、`admin.html` 與 `cloud.html` 開頭內容安全政策（`Content-Security-Policy`）的 `connect-src` 也要改成一樣的主機，不然瀏覽器會擋下網站對後端的請求。
 
 改完重跑示範版的產生工具（它也會檢查 `apiBase` 和 `connect-src` 一致），再提交、推送：
 
@@ -439,7 +439,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 2. Google「網頁應用程式」用戶端的「已授權的 JavaScript 來源」有 `https://mama-fufood.github.io`。
 3. Google 有兩個 Android 用戶端：除錯金鑰與正式金鑰各一個 SHA-1，套件名稱都是 `tw.com.tutorarthur.mamafufood`。
 4. Render 的 `router-backend` 服務：`MAMA_FUFOOD__ALLOWED_ORIGINS` 包含 `https://mama-fufood.github.io`，`MAMA_FUFOOD__GOOGLE_CLIENT_ID` = Web Client ID。
-5. 網站 `js/config.js`：`apiBase` = 後端網址、`googleClientId` = Web Client ID；`index.html`、`admin.html` 的 `connect-src` 有後端主機。
+5. 網站 `js/config.js`：`apiBase` = 後端網址、`googleClientId` = Web Client ID；`index.html`、`admin.html`、`cloud.html` 的 `connect-src` 有後端主機。
 6. App `env/prod.json`：`MFF_API_BASE` = 後端網址、`MFF_WEB_CLIENT_ID` = Web Client ID；改了要重新打包。
 
 #### Part J. 驗收
@@ -517,7 +517,7 @@ The setup steps live here on purpose rather than in the subsystem READMEs: they 
 
 1. The Google Cloud "Web application" client ID → router-backend's `MAMA_FUFOOD__GOOGLE_CLIENT_ID`, the website's `googleClientId` in `js/config.js`, and the app's `MFF_WEB_CLIENT_ID` in `env/prod.json` (the same value in all three).
 2. The website's URL → router-backend's `MAMA_FUFOOD__ALLOWED_ORIGINS`, the Google client's "Authorized JavaScript origins", and the Google consent screen's "Authorized domains" and links.
-3. The backend's URL → the website's `apiBase` in `js/config.js` (and `connect-src` in the content security policy of `index.html` and `admin.html`), and the app's `MFF_API_BASE` in `env/prod.json`.
+3. The backend's URL → the website's `apiBase` in `js/config.js` (and `connect-src` in the content security policy of `index.html`, `admin.html` and `cloud.html`), and the app's `MFF_API_BASE` in `env/prod.json`.
 4. The SHA-1 of the app's signing key → the Android client in Google Cloud.
 
 Follow Part 0 and A–J in order. The backend is the shared router-backend: the Render service itself and its keep-alive are set up per router-backend's README; this guide covers only the settings mama-fufood adds (Part D). You sign in to and configure the external services yourself; menu names on screen may differ slightly from what is written here (Google, Render and Neon redesign occasionally), and that is fine as long as the meaning matches. Every Part ends with a "Check"; don't move on until it passes.
@@ -784,7 +784,7 @@ apiBase: "https://router-backend-3hl2.onrender.com/mama-fufood",   // backend UR
 googleClientId: "Web Client ID from B7",
 ```
 
-Fill in only the "Client ID"; the "Client secret" (starting with `GOCSPX-`) also shown in B7 isn't used by this project and must not go into any file. If the backend is on a different host from the one above, change the backend host in `connect-src` of the content security policy (`Content-Security-Policy`) at the top of `index.html` and `admin.html` to match, or the browser will block the website's requests to the backend.
+Fill in only the "Client ID"; the "Client secret" (starting with `GOCSPX-`) also shown in B7 isn't used by this project and must not go into any file. If the backend is on a different host from the one above, change the backend host in `connect-src` of the content security policy (`Content-Security-Policy`) at the top of `index.html`, `admin.html` and `cloud.html` to match, or the browser will block the website's requests to the backend.
 
 After editing, rerun the demo generator (it also checks that `apiBase` and `connect-src` agree), then commit and push:
 
@@ -905,7 +905,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 2. The Google "Web application" client's Authorized JavaScript origins include `https://mama-fufood.github.io`.
 3. Google has two Android clients: one SHA-1 each for the debug key and the release key, both with package name `tw.com.tutorarthur.mamafufood`.
 4. Render's `router-backend` service: `MAMA_FUFOOD__ALLOWED_ORIGINS` includes `https://mama-fufood.github.io`, and `MAMA_FUFOOD__GOOGLE_CLIENT_ID` = the Web Client ID.
-5. The website's `js/config.js`: `apiBase` = the backend URL, `googleClientId` = the Web Client ID; `connect-src` in `index.html` and `admin.html` includes the backend host.
+5. The website's `js/config.js`: `apiBase` = the backend URL, `googleClientId` = the Web Client ID; `connect-src` in `index.html`, `admin.html` and `cloud.html` includes the backend host.
 6. The app's `env/prod.json`: `MFF_API_BASE` = the backend URL, `MFF_WEB_CLIENT_ID` = the Web Client ID; rebuild after any change.
 
 #### Part J. Acceptance
